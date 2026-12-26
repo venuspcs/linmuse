@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:">
+<title>LinMuse.ai settings</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to settings</a>
+<header class="topbar">
+  <div>
+    <p class="brand">LinMuse.ai</p>
+    <p class="tagline">Unofficial Linux client for Muse</p>
+  </div>
+  <button id="themeToggle" class="btn btn-secondary" type="button" aria-pressed="false">Light theme</button>
+</header>
+
+<main id="main" class="wrap">
+  <nav class="steps" aria-label="Setup steps" id="stepNav">
+    <ol>
+      <li data-step="1">Welcome</li>
+      <li data-step="2">Permissions</li>
+      <li data-step="3">Pairing</li>
+      <li data-step="4">Done</li>
+    </ol>
+  </nav>
+
+  <section class="view" id="view-1" aria-labelledby="h-welcome">
+    <h1 id="h-welcome">Welcome to LinMuse.ai</h1>
+    <p class="lede">LinMuse.ai gives Muse a native window on Linux, with a tray icon, a quick-chat hotkey, and a local permission daemon your agent reaches only through toggles you control.</p>
+    <div class="card">
+      <h2>Plain disclosure</h2>
+      <p>LinMuse.ai is an unofficial community client. Meta does not make, endorse, or support it. You sign in with your own Muse account at muse.ai inside the app window. Your password stays between you and Meta; the daemon never sees it.</p>
+      <p>Every capability starts off, except notifications. Nothing runs on your machine until you switch it on, and shell commands and screenshots always ask first.</p>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" type="button" data-goto="2">Choose permissions</button>
+    </div>
+  </section>
+
+  <section class="view" id="view-2" aria-labelledby="h-permissions" hidden>
+    <h1 id="h-permissions">Permissions</h1>
+    <p class="lede">Each toggle opens one door. Leave a toggle off and that door stays shut, with every attempt written to the audit log.</p>
+
+    <div class="card">
+      <div class="row">
+        <div>
+          <h2><label for="perm-notifications">Notifications</label></h2>
+          <p>Your agent sends desktop notifications through the daemon.</p>
+        </div>
+        <input class="switch" type="checkbox" id="perm-notifications">
+      </div>
+      <div class="row">
+        <div>
+          <h2><label for="perm-clipboard">Clipboard read</label></h2>
+          <p>Your agent reads clipboard text when you ask it to work with something you copy.</p>
+        </div>
+        <input class="switch" type="checkbox" id="perm-clipboard">
+      </div>
+      <div class="row">
+        <div>
+          <h2><label for="perm-files">File read</label></h2>
+          <p>Your agent lists and reads files inside folders you allowlist below. Everything outside those folders stays invisible.</p>
+        </div>
+        <input class="switch" type="checkbox" id="perm-files">
+      </div>
+      <div class="allowlist">
+        <h3>Allowlisted folders</h3>
+        <ul id="allowlistList"></ul>
+        <p class="empty" id="allowlistEmpty">No folders yet. Add a folder and your agent reads only inside it.</p>
+        <button class="btn btn-secondary" type="button" id="addFolder">Add folder</button>
+      </div>
+      <div class="row">
+        <div>
+          <h2><label for="perm-shell">Shell commands</label></h2>
+          <p>Your agent proposes a command and waits. The command runs only after you approve that exact command in a dialog.</p>
+        </div>
+        <input class="switch" type="checkbox" id="perm-shell">
+      </div>
+      <div class="row">
+        <div>
+          <h2><label for="perm-screenshot">Screenshot</label></h2>
+          <p>Your agent asks before every screenshot. You approve or deny each request.</p>
+        </div>
+        <input class="switch" type="checkbox" id="perm-screenshot">
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div>
+          <h2><label for="runOnStartup">Run on startup</label></h2>
+          <p>LinMuse.ai starts with your desktop session and waits in the tray.</p>
+        </div>
+        <input class="switch" type="checkbox" id="runOnStartup">
+      </div>
+      <div class="row danger-row">
+        <div>
+          <h2><label for="daemonEnabled">Permission daemon</label></h2>
+          <p>This switch is the kill switch. Turn it off and the daemon stops answering your agent at once.</p>
+        </div>
+        <input class="switch" type="checkbox" id="daemonEnabled">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-secondary" type="button" data-goto="1">Back</button>
+      <button class="btn btn-primary" type="button" data-goto="3">Continue to pairing</button>
+    </div>
+  </section>
+
+  <section class="view" id="view-3" aria-labelledby="h-pairing" hidden>
+    <h1 id="h-pairing">Pairing</h1>
+    <p class="lede">Your agent reaches the daemon with this token. Treat the token like a house key: it goes in your agent's secure vault, never in chat or email.</p>
+    <div class="card">
+      <label class="field-label" for="tokenField">Daemon token</label>
+      <div class="token-row">
+        <input id="tokenField" type="text" readonly autocomplete="off" spellcheck="false">
+        <button class="btn btn-secondary" type="button" id="copyToken">Copy</button>
+        <button class="btn btn-secondary" type="button" id="regenToken">Regenerate</button>
+      </div>
+      <p class="helper" id="tokenHelper">Regenerating the token locks out the old token at once. Pair your agent again after you regenerate.</p>
+
+      <label class="field-label" for="bindHost">Daemon listens on</label>
+      <select id="bindHost">
+        <option value="127.0.0.1">This computer only (127.0.0.1)</option>
+        <option value="tailscale">Tailscale address (enter below)</option>
+      </select>
+      <label class="field-label" for="tailscaleIp">Tailscale IP address</label>
+      <input id="tailscaleIp" type="text" inputmode="decimal" placeholder="100.x.y.z" autocomplete="off">
+      <p class="helper">Localhost keeps the daemon reachable only from this machine. A Tailscale address lets your cloud agent reach it over your private tailnet. Never bind the daemon to a public address.</p>
+
+      <label class="field-label" for="portField">Port</label>
+      <input id="portField" type="number" min="1024" max="65535" step="1">
+      <p class="status" id="daemonStatus" role="status">Checking daemon status…</p>
+    </div>
+    <div class="actions">
+      <button class="btn btn-secondary" type="button" data-goto="2">Back</button>
+      <button class="btn btn-primary" type="button" data-goto="4">Finish setup</button>
+    </div>
+  </section>
+
+  <section class="view" id="view-4" aria-labelledby="h-done" hidden>
+    <h1 id="h-done">You are set</h1>
+    <p class="lede">LinMuse.ai keeps running in the tray. Press Ctrl+Alt+Space anywhere to show or hide the Muse window.</p>
+    <div class="card">
+      <h2>What happens next</h2>
+      <p>Open Muse and sign in with your own account. Your agent reaches this machine only through the toggles you set, and every call lands in the audit log below.</p>
+    </div>
+    <div class="actions">
+      <button class="btn btn-secondary" type="button" data-goto="2">Review permissions</button>
+      <button class="btn btn-primary" type="button" id="openMuse">Open Muse</button>
+    </div>
+  </section>
+
+  <section class="card sudo-card" aria-labelledby="h-sudo-settings">
+    <div class="row">
+      <div>
+        <h2 id="h-sudo-settings">Sudo for this session</h2>
+        <p id="sudoStatusText" role="status">Checking sudo status…</p>
+      </div>
+      <div class="sudo-actions-inline">
+        <button class="btn btn-secondary" type="button" id="sudoUnlockBtn">Unlock sudo</button>
+        <button class="btn btn-secondary" type="button" id="sudoLockBtn" hidden>Lock sudo</button>
+      </div>
+    </div>
+    <p class="helper">You enter your sudo password once when LinMuse.ai opens. It stays in memory only and clears when you quit or lock sudo.</p>
+  </section>
+
+  <section class="card audit" aria-labelledby="h-audit">
+    <div class="row">
+      <h2 id="h-audit">Audit log</h2>
+      <button class="btn btn-secondary" type="button" id="refreshAudit">Refresh</button>
+    </div>
+    <p>Every daemon call appears here, allowed or denied. The list shows the latest 100 entries.</p>
+    <p class="empty" id="auditEmpty">No daemon calls yet. Entries appear here as your agent works.</p>
+    <div class="audit-scroll">
+      <table id="auditTable" hidden>
+        <thead><tr><th scope="col">Time</th><th scope="col">Route</th><th scope="col">Decision</th><th scope="col">Detail</th></tr></thead>
+        <tbody id="auditBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+/* LinMuse.ai UI — Design Playbook tokens (Linux desktop: Fluent spacing/type
+   density, Material breakpoints, 4/8 spacing scale).
+   Measured contrast: dark text/bg 16.89:1, secondary/bg 11.59:1,
+   on-primary/primary 9.16:1; light text/bg 16.43:1, secondary/bg 7.80:1,
+   on-primary/primary 6.39:1. All text pairs clear 4.5:1. */
+:root {
+  --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px;
+  --space-24: 24px; --space-32: 32px; --space-48: 48px; --space-64: 64px;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --text-caption: 12px; --lh-caption: 16px;
+  --text-small: 14px; --lh-small: 20px;
+  --text-body: 16px; --lh-body: 24px;
+  --text-subhead: 20px; --lh-subhead: 28px;
+  --text-title: 32px; --lh-title: 40px;
+  --measure: 60ch;
+  --target-min: 44px;
+  --motion-fast: 100ms; --motion-base: 200ms;
+  --bg: #101418; --surface: #1a2129; --surface-raised: #232d38;
+  --text: #f2f5f7; --text-secondary: #c3ceda; --border: #3d4a5a;
+  --primary: #f0a840; --on-primary: #1a1206;
+  --success: #7ee2a8; --danger: #ffb4a2; --focus: #f0a840;
+}
+html[data-theme="light"] {
+  --bg: #ffffff; --surface: #f2f4f7; --surface-raised: #ffffff;
+  --text: #17202b; --text-secondary: #44536a; --border: #8b98a9;
+  --primary: #8a5200; --on-primary: #ffffff;
+  --success: #146c2e; --danger: #b3261e; --focus: #8a5200;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font-sans); font-size: var(--text-body); line-height: var(--lh-body);
+}
+.skip {
+  position: absolute; left: var(--space-16); top: -64px; z-index: 10;
+  background: var(--primary); color: var(--on-primary);
+  padding: var(--space-12) var(--space-16); border-radius: 8px; font-weight: 600;
+}
+.skip:focus { top: var(--space-16); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; gap: var(--space-16);
+  padding: var(--space-16) var(--space-24); border-bottom: 1px solid var(--border);
+}
+.brand { margin: 0; font-size: var(--text-subhead); line-height: var(--lh-subhead); font-weight: 700; }
+.tagline { margin: 0; color: var(--text-secondary); font-size: var(--text-small); line-height: var(--lh-small); }
+.wrap { max-width: 864px; margin: 0 auto; padding: var(--space-24) var(--space-16) var(--space-64); }
+.steps ol {
+  display: flex; flex-wrap: wrap; gap: var(--space-8); list-style: none;
+  margin: 0 0 var(--space-24); padding: 0;
+}
+.steps li {
+  padding: var(--space-8) var(--space-12); border: 1px solid var(--border);
+  border-radius: 999px; color: var(--text-secondary); font-size: var(--text-small);
+}
+.steps li[aria-current="step"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); font-weight: 700; }
+h1 { font-size: var(--text-title); line-height: var(--lh-title); margin: 0 0 var(--space-16); }
+h2 { font-size: var(--text-subhead); line-height: var(--lh-subhead); margin: 0 0 var(--space-8); }
+h3 { font-size: var(--text-body); line-height: var(--lh-body); margin: 0 0 var(--space-8); }
+p { margin: 0 0 var(--space-12); max-width: var(--measure); }
+.lede { color: var(--text-secondary); }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: var(--space-24); margin-bottom: var(--space-24);
+}
+.row {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: var(--space-24); padding: var(--space-16) 0; border-bottom: 1px solid var(--border);
+}
+.row:first-child { padding-top: 0; }
+.row:last-child { border-bottom: 0; padding-bottom: 0; }
+.row p { color: var(--text-secondary); margin: 0; }
+.switch { width: 52px; height: var(--target-min); flex: 0 0 auto; accent-color: var(--primary); cursor: pointer; }
+.allowlist { padding: var(--space-16) 0; border-bottom: 1px solid var(--border); }
+.allowlist ul { list-style: none; margin: 0 0 var(--space-12); padding: 0; display: grid; gap: var(--space-8); }
+.allowlist li {
+  display: flex; justify-content: space-between; align-items: center; gap: var(--space-16);
+  background: var(--surface-raised); border: 1px solid var(--border);
+  border-radius: 8px; padding: var(--space-8) var(--space-12); word-break: break-all;
+}
+.empty { color: var(--text-secondary); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-12); justify-content: flex-end; margin-bottom: var(--space-32); }
+.btn {
+  min-height: var(--target-min); min-width: var(--target-min);
+  padding: var(--space-12) var(--space-24); border-radius: 8px;
+  font: inherit; font-weight: 600; cursor: pointer;
+  transition: background var(--motion-fast) ease, color var(--motion-fast) ease;
+}
+.btn-primary { background: var(--primary); color: var(--on-primary); border: 2px solid var(--primary); }
+.btn-secondary { background: transparent; color: var(--text); border: 2px solid var(--border); }
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: translateY(1px); }
+.field-label { display: block; font-weight: 600; margin: var(--space-16) 0 var(--space-8); }
+input[type="text"], input[type="number"], select {
+  width: 100%; min-height: var(--target-min); padding: var(--space-12);
+  background: var(--surface-raised); color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px; font: inherit; font-size: 16px;
+}
+.token-row { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.token-row input { flex: 1 1 280px; font-family: ui-monospace, monospace; font-size: var(--text-small); }
+.helper { color: var(--text-secondary); font-size: var(--text-small); line-height: var(--lh-small); }
+.status { font-weight: 600; }
+.audit-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: var(--text-small); line-height: var(--lh-small); }
+th, td { text-align: left; padding: var(--space-8) var(--space-12); border-bottom: 1px solid var(--border); vertical-align: top; }
+td { font-variant-numeric: tabular-nums; word-break: break-word; }
+.decision-allowed { color: var(--success); font-weight: 700; }
+.decision-denied { color: var(--danger); font-weight: 700; }
+@media (min-width: 1024px) { .wrap { padding-left: var(--space-32); padding-right: var(--space-32); } }
+@media (max-width: 599px) {
+  .topbar { padding: var(--space-12) var(--space-16); }
+  .card { padding: var(--space-16); }
+  .row { gap: var(--space-16); }
+  .actions .btn { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Sudo helper: unlock dialog and settings card. Same tokens as the rest of LinMuse.ai. */
+.sudo-page .sudo-wrap { max-width: 520px; padding-top: var(--space-24); padding-bottom: var(--space-24); }
+.sudo-page .brand { margin-bottom: var(--space-8); }
+.sudo-page h1 { font-size: 24px; line-height: 32px; }
+input[type="password"] {
+  width: 100%; min-height: var(--target-min); padding: var(--space-12);
+  background: var(--surface-raised); color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px; font: inherit; font-size: 16px;
+}
+input[aria-invalid="true"] { border: 2px solid var(--danger); }
+.error { color: var(--danger); font-weight: 600; margin: var(--space-8) 0 0; }
+.sudo-actions { margin-top: var(--space-24); margin-bottom: var(--space-16); justify-content: flex-end; }
+.sudo-card .row { align-items: center; }
+.sudo-actions-inline { display: flex; flex-wrap: wrap; gap: var(--space-8); justify-content: flex-end; }
+.sudo-actions-inline .btn { white-space: nowrap; min-width: 128px; }
+.sudo-card .row > div:first-child { flex: 1 1 auto; }
+@media (max-width: 599px) {
+  .sudo-actions .btn, .sudo-actions-inline .btn { flex: 1 1 100%; }
+  .sudo-card .row { flex-direction: column; align-items: stretch; }
+}

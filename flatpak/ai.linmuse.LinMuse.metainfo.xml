@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ai.linmuse.LinMuse</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>LinMuse.ai</name>
+  <summary>Unofficial Linux desktop client for Muse</summary>
+  <description>
+    <p>LinMuse.ai gives Muse a native window on Linux, with a tray icon, a quick-chat hotkey, and a local permission daemon. You sign in with your own Muse account. Every capability starts off, shell commands and screenshots always ask first, and every daemon call lands in an audit log.</p>
+    <p>LinMuse.ai is an unofficial community client. Meta does not make, endorse, or support it, and it does not clone Meta's official device-pairing protocol.</p>
+  </description>
+  <launchable type="desktop-id">ai.linmuse.LinMuse.desktop</launchable>
+  <categories>
+    <category>Network</category>
+    <category>Chat</category>
+    <category>Utility</category>
+  </categories>
+  <keywords>
+    <keyword>muse</keyword>
+    <keyword>agent</keyword>
+    <keyword>chat</keyword>
+  </keywords>
+  <releases>
+    <release version="0.1.0" date="2026-12-25">
+      <description><p>First release: Electron shell, first-run wizard, permission daemon, Flatpak packaging.</p></description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1" />
+</component>

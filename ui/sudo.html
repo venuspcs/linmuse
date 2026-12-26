@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:">
+<title>Unlock sudo for LinMuse.ai</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="sudo-page">
+<main class="wrap sudo-wrap" aria-labelledby="h-sudo">
+  <p class="brand">LinMuse.ai</p>
+  <h1 id="h-sudo">Unlock sudo for this session</h1>
+  <p class="lede">Enter your sudo password once. LinMuse.ai keeps it in memory only, so approved commands that use sudo run without asking you again until you quit.</p>
+  <form id="sudoForm" novalidate>
+    <label class="field-label" for="sudoPassword">Sudo password</label>
+    <input id="sudoPassword" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="sudoHelper sudoError">
+    <p class="helper" id="sudoHelper">Nothing is saved to disk. The password clears when you quit LinMuse.ai or lock sudo.</p>
+    <p class="error" id="sudoError" role="alert" hidden></p>
+    <div class="actions sudo-actions">
+      <button class="btn btn-secondary" type="button" id="sudoSkip">Skip for now</button>
+      <button class="btn btn-primary" type="submit" id="sudoUnlock">Unlock sudo</button>
+    </div>
+  </form>
+  <p class="helper">Skip if you do not need sudo right now. You can unlock later from the tray menu or Settings.</p>
+</main>
+<script src="sudo.js"></script>
+</body>
+</html>

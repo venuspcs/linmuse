@@ -1,0 +1,91 @@
+app-id: ai.linmuse.LinMuse
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: '24.08'
+command: linmuse
+separate-locales: false
+
+# Minimal finish-args. Filesystem access stays behind XDG portals and the
+# in-app folder allowlist; host shell access is never enabled by default.
+finish-args:
+  - --share=network
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.freedesktop.portal.Desktop
+  # Lets approved shell commands, the one-time sudo helper, and clipboard/
+  # screenshot fallbacks reach host tools through flatpak-spawn --host.
+  # Shell commands stay off by default and still need per-command approval.
+  - --talk-name=org.freedesktop.Flatpak
+  - --env=ELECTRON_OZONE_PLATFORM_HINT=auto
+
+modules:
+  - name: linmuse
+    buildsystem: simple
+    build-commands:
+      # Electron app payload. A release build runs `npm ci` and packages with
+      # @electron/packager (or electron-builder) before this step, then
+      # installs the packaged tree under /app/lib/linmuse. The source tree
+      # layout below keeps that step explicit; see README "Build".
+      - install -d /app/lib/linmuse /app/bin
+      - cp -r package.json src ui assets /app/lib/linmuse/
+      # Electron runtime is not part of the BaseApp (it only ships zypak), so
+      # bundle the Electron 33.4.11 linux-x64 dist under /app/lib/linmuse/electron.
+      - cp -r vendor/electron /app/lib/linmuse/electron
+      - chmod +x /app/lib/linmuse/electron/electron
+      - |
+        cat > /app/bin/linmuse <<'EOF'
+        #!/bin/sh
+        # zypak-wrapper (from Electron2.BaseApp) lets Electron run inside the sandbox.
+        # On some systems the Flatpak portal cannot spawn zypak's sandbox helper
+        # ("Could not find requesting pid") and Electron hangs before any window.
+        # In that case only, relaunch Electron with its own sandbox off; the
+        # Flatpak sandbox still confines the app.
+        ELECTRON=/app/lib/linmuse/electron/electron
+        APP=/app/lib/linmuse
+        for arg in "$@"; do
+          if [ "$arg" = "--no-sandbox" ]; then
+            exec zypak-wrapper "$ELECTRON" "$APP" "$@"
+          fi
+        done
+        log="${XDG_RUNTIME_DIR:-/tmp}/linmuse-zypak-$$.log"
+        zypak-wrapper "$ELECTRON" "$APP" "$@" 2>"$log" &
+        pid=$!
+        trap 'kill "$pid" 2>/dev/null' TERM INT HUP
+        i=0
+        while [ "$i" -lt 12 ]; do
+          if ! kill -0 "$pid" 2>/dev/null; then
+            wait "$pid"; rc=$?
+            cat "$log" >&2; rm -f "$log"
+            exit "$rc"
+          fi
+          if grep -q "Could not find requesting pid" "$log" 2>/dev/null; then
+            kill "$pid" 2>/dev/null
+            wait "$pid" 2>/dev/null
+            cat "$log" >&2; rm -f "$log"
+            echo "linmuse: zypak sandbox helper unavailable; starting with Electron sandbox off (Flatpak sandbox still applies)" >&2
+            exec "$ELECTRON" --no-sandbox "$APP" "$@"
+          fi
+          # Once Electron's main process is past startup, stop watching.
+          if [ "$i" -ge 6 ] && ! grep -q "preload-host-spawn-strategy" "$log" 2>/dev/null; then
+            break
+          fi
+          sleep 0.5
+          i=$((i + 1))
+        done
+        cat "$log" >&2
+        rm -f "$log"
+        wait "$pid"
+        exit $?
+        EOF
+      - chmod +x /app/bin/linmuse
+      - install -Dm644 flatpak/ai.linmuse.LinMuse.desktop /app/share/applications/ai.linmuse.LinMuse.desktop
+      - install -Dm644 flatpak/ai.linmuse.LinMuse.metainfo.xml /app/share/metainfo/ai.linmuse.LinMuse.metainfo.xml
+      - install -Dm644 assets/ai.linmuse.LinMuse.png /app/share/icons/hicolor/512x512/apps/ai.linmuse.LinMuse.png
+    sources:
+      - type: dir
+        path: ..

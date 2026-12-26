@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=LinMuse.ai
+GenericName=Unofficial Muse Client
+Comment=Unofficial Linux desktop client for Muse. Not affiliated with Meta.
+Exec=linmuse %U
+Icon=ai.linmuse.LinMuse
+Terminal=false
+Categories=Network;Chat;Utility;
+Keywords=muse;agent;ai;chat;
+StartupWMClass=LinMuse.ai
