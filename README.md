@@ -1,5 +1,7 @@
 # LinMuse.ai
 
+> **[💖 Help me keep this free - Sponsor Now →](https://github.com/sponsors/venuspcs)**
+
 **Meta refuses to build a Linux app for Muse, so I built one myself!**
 
 **LinMuse.ai** is a free, unofficial Linux desktop client for Muse, Meta's AI assistant. It gives Muse a native window on Linux, with a tray icon, a Ctrl+Alt+Space quick-chat hotkey, notifications, and a local permission daemon that your agent reaches only through toggles you control.
