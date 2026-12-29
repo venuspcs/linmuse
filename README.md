@@ -10,7 +10,7 @@ Meta offers Muse apps for Windows, macOS, iOS and Android, but no Linux client. 
 
 LinMuse.ai is an unofficial community client. Meta does not make, endorse or support it. It never sees your Muse password: sign-in happens on muse.ai, between you and Meta.
 
-**[Download LinMuse.ai 0.1.0 for Linux (Flatpak)](https://github.com/venuspcs/linmuse/releases/tag/v0.1.0)**
+**[Download LinMuse.ai 0.2.0 for Linux (Flatpak)](https://github.com/venuspcs/linmuse/releases/tag/v0.2.0)**
 
 ![LinMuse.ai showing Muse in its own Linux window](docs/screenshots/muse-window.png)
 
@@ -43,7 +43,7 @@ LinMuse.ai asks for your sudo password **once, when it opens**. After that, appr
 
 The Flatpak build is for 64-bit Intel and AMD Linux computers (x86_64). You need [Flatpak](https://flatpak.org/setup/) installed.
 
-1. **Download** [`ai.linmuse.LinMuse.flatpak`](https://github.com/venuspcs/linmuse/releases/download/v0.1.0/ai.linmuse.LinMuse.flatpak) and [`SHA256SUMS`](https://github.com/venuspcs/linmuse/releases/download/v0.1.0/SHA256SUMS) from the [v0.1.0 release](https://github.com/venuspcs/linmuse/releases/tag/v0.1.0) into the same folder.
+1. **Download** [`ai.linmuse.LinMuse.flatpak`](https://github.com/venuspcs/linmuse/releases/download/v0.2.0/ai.linmuse.LinMuse.flatpak) and [`SHA256SUMS`](https://github.com/venuspcs/linmuse/releases/download/v0.2.0/SHA256SUMS) from the [v0.2.0 release](https://github.com/venuspcs/linmuse/releases/tag/v0.2.0) into the same folder.
 
 2. **Verify** the download:
 
@@ -54,7 +54,7 @@ The Flatpak build is for 64-bit Intel and AMD Linux computers (x86_64). You need
    You should see `ai.linmuse.LinMuse.flatpak: OK`. The SHA-256 is:
 
    ```
-   05cf9f74419929adafea28117c66e839f52cfd6e44a76f876d3aaeb72df5f34c
+   8956d91be927bc5d56ef17c69766d9585d72f2405e005a6e37abe5249ca9baae
    ```
 
 3. **Install** it for your user account:
