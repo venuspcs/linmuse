@@ -6,7 +6,7 @@ let currentStep = 1;
 function applyTheme() {
   document.documentElement.dataset.theme = settings.theme;
   const toggle = $('themeToggle');
-  toggle.textContent = settings.theme === 'dark' ? 'Light theme' : 'Dark theme';
+  toggle.textContent = settings.theme === 'dark' ? 'Light Mode' : 'Dark Mode';
   toggle.setAttribute('aria-pressed', String(settings.theme === 'light'));
 }
 
