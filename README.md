@@ -103,3 +103,9 @@ By [Richard Colbert](https://x.com/VeteranPrepper), a disabled Navy vet, at [vet
 ## License
 
 MIT. See [LICENSE](LICENSE). Muse is a product of Meta; LinMuse.ai is not affiliated with Meta.
+
+## Screenshots (Design Playbook v0.2.0)
+
+| Light Mode | Dark Mode |
+| --- | --- |
+| ![LinMuse Light Mode](docs/screenshots/design-playbook-gate/light-1280.png) | ![LinMuse Dark Mode](docs/screenshots/design-playbook-gate/dark-1280.png) |

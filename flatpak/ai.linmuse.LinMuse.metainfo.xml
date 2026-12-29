@@ -20,7 +20,7 @@
     <keyword>agent</keyword>
     <keyword>chat</keyword>
   </keywords>
-  <releases>
+  <releases><release version="0.2.0" date="2026-12-29"><description><p>Design Playbook redesign: light and dark modes, accessibility, keyboard focus, responsive layout; all features kept.</p></description></release>
     <release version="0.1.0" date="2026-12-25">
       <description><p>First release: Electron shell, first-run wizard, permission daemon, Flatpak packaging.</p></description>
     </release>
